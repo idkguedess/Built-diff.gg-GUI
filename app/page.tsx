@@ -15,7 +15,7 @@ export default function Page() {
           </div>
           <div>
             <h1 className="font-serif text-2xl tracking-wide text-primary md:text-3xl">
-              RuneCraft
+              Built-diff
             </h1>
             <p className="text-xs text-muted-foreground md:text-sm">
               Recomendador de builds para League of Legends

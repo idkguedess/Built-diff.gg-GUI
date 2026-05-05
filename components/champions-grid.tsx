@@ -6,6 +6,7 @@ import {
   ARCHETYPE_LABEL,
   DAMAGE_PROFILE_LABEL,
   fetcher,
+  type Champion,
   type ChampionsResponse,
 } from "@/lib/api"
 import { Input } from "@/components/ui/input"
@@ -13,6 +14,7 @@ import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { ChampionAvatar } from "@/components/champion-avatar"
+import { ChampionDetailDialog } from "@/components/champion-detail-dialog"
 import { Search, AlertTriangle } from "lucide-react"
 
 export function ChampionsGrid() {
@@ -21,6 +23,7 @@ export function ChampionsGrid() {
     fetcher,
   )
   const [query, setQuery] = useState("")
+  const [selected, setSelected] = useState<Champion | null>(null)
 
   const filtered = useMemo(() => {
     if (!data?.champions) return []
@@ -80,9 +83,11 @@ export function ChampionsGrid() {
       {!isLoading && !error && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {filtered.map((c) => (
-            <article
+            <button
+              type="button"
               key={c.champion_id}
-              className="group flex flex-col items-center gap-2 rounded-lg border border-border/60 bg-card/60 p-3 backdrop-blur transition hover:-translate-y-0.5 hover:border-primary/50 hover:bg-card hover:shadow-[0_0_0_1px_var(--primary)]/40"
+              onClick={() => setSelected(c)}
+              className="group flex flex-col items-center gap-2 rounded-lg border border-border/60 bg-card/60 p-3 text-left backdrop-blur transition hover:-translate-y-0.5 hover:border-primary/50 hover:bg-card hover:shadow-[0_0_0_1px_var(--primary)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ChampionAvatar
                 championIdOrName={c.champion_id}
@@ -109,7 +114,7 @@ export function ChampionsGrid() {
                   </Badge>
                 </div>
               </div>
-            </article>
+            </button>
           ))}
           {filtered.length === 0 && (
             <p className="col-span-full py-12 text-center text-muted-foreground">
@@ -118,6 +123,12 @@ export function ChampionsGrid() {
           )}
         </div>
       )}
+
+      <ChampionDetailDialog
+        champion={selected}
+        open={!!selected}
+        onOpenChange={(o) => !o && setSelected(null)}
+      />
     </section>
   )
 }

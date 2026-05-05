@@ -15,7 +15,7 @@ const cinzel = Cinzel({
 })
 
 export const metadata: Metadata = {
-  title: "RuneCraft — LoL Build Recommender",
+  title: "Built-diff — LoL Build Recommender",
   description:
     "Explora campeones, objetos y obtén recomendaciones de build para League of Legends.",
   generator: "v0.app",

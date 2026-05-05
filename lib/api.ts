@@ -118,11 +118,53 @@ export const PRIORITY_LABEL: Record<number, string> = {
   3: "Late",
 }
 
+// Mapa de archetype basado en la taxonomía oficial de clases/subclases de Riot.
+// Si en MongoDB tenéis una enum distinta podéis ajustar los valores aquí.
+// Nota: los campeones que mostraban "arch 21" lo hacían porque sólo
+// teníamos las clases "principales" (10, 20, 30, ...). Ahora se cubren
+// también las subclases (Burst, Battle, Artillery, Skirmisher, ...).
 export const ARCHETYPE_LABEL: Record<number, string> = {
+  // Mages
   10: "Mage",
+  11: "Burst Mage",
+  12: "Battle Mage",
+  13: "Artillery Mage",
+  // Assassins
   20: "Assassin",
+  21: "Skirmisher",
+  // Marksmen
   30: "Marksman",
+  // Fighters
   40: "Fighter",
+  41: "Juggernaut",
+  42: "Diver",
+  // Tanks
   50: "Tank",
+  51: "Vanguard",
+  52: "Warden",
+  // Supports / Controllers
   60: "Support",
+  61: "Enchanter",
+  62: "Catcher",
+  // Specialists
+  70: "Specialist",
+}
+
+// Etiquetas opcionales para la subclase de los items. Si en vuestra
+// enum hay más, podéis añadirlas aquí.
+export const SUBCLASS_LABEL: Record<number, string> = {
+  111: "AD Crit",
+  112: "AD Bruiser",
+  113: "AD Hybrid",
+  121: "AP Burst",
+  122: "AP Sustain",
+  123: "AP Utility",
+  131: "Tank HP",
+  132: "Tank Armor",
+  133: "Tank MR",
+  141: "Support",
+  142: "Enchanter",
+  151: "Boots",
+  161: "Lethality",
+  171: "On-Hit",
 }

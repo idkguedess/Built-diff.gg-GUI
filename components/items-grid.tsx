@@ -2,7 +2,13 @@
 
 import { useMemo, useState } from "react"
 import useSWR from "swr"
-import { fetcher, PRIORITY_LABEL, type ItemsResponse } from "@/lib/api"
+import {
+  fetcher,
+  PRIORITY_LABEL,
+  SUBCLASS_LABEL,
+  type Item,
+  type ItemsResponse,
+} from "@/lib/api"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -15,12 +21,14 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { ItemIcon } from "@/components/item-icon"
+import { ItemDetailDialog } from "@/components/item-detail-dialog"
 import { Coins, Search, AlertTriangle } from "lucide-react"
 
 export function ItemsGrid() {
   const { data, error, isLoading } = useSWR<ItemsResponse>("/items", fetcher)
   const [query, setQuery] = useState("")
   const [priority, setPriority] = useState<string>("all")
+  const [selected, setSelected] = useState<Item | null>(null)
 
   const filtered = useMemo(() => {
     if (!data?.items) return []
@@ -90,9 +98,11 @@ export function ItemsGrid() {
       {!isLoading && !error && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((it) => (
-            <article
+            <button
+              type="button"
               key={it.item_id}
-              className="flex items-center gap-3 rounded-lg border border-border/60 bg-card/60 p-3 backdrop-blur transition hover:border-primary/50 hover:bg-card"
+              onClick={() => setSelected(it)}
+              className="flex items-center gap-3 rounded-lg border border-border/60 bg-card/60 p-3 text-left backdrop-blur transition hover:border-primary/50 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ItemIcon itemId={it.item_id} size="md" />
               <div className="flex min-w-0 flex-1 flex-col">
@@ -114,11 +124,11 @@ export function ItemsGrid() {
                   </span>
                   <span className="font-mono">#{it.item_id}</span>
                   <span className="hidden sm:inline">
-                    Subclass {it.subclass}
+                    {SUBCLASS_LABEL[it.subclass] ?? `Subclass ${it.subclass}`}
                   </span>
                 </div>
               </div>
-            </article>
+            </button>
           ))}
           {filtered.length === 0 && (
             <p className="col-span-full py-12 text-center text-muted-foreground">
@@ -127,6 +137,12 @@ export function ItemsGrid() {
           )}
         </div>
       )}
+
+      <ItemDetailDialog
+        item={selected}
+        open={!!selected}
+        onOpenChange={(o) => !o && setSelected(null)}
+      />
     </section>
   )
 }
