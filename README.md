@@ -1,4 +1,4 @@
-# RuneCraft (frontend)
+# Built-Diff.gg (frontend)
 
 Frontend en **Next.js (App Router)** para un recomendador de builds de League of Legends.
 
